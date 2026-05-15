@@ -1,0 +1,19 @@
+# 런타임 데이터 (캐시·이력·로그)
+data/cache/
+data/history/
+data/logs/
+
+# 환경변수
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# 분석용 임시 파일
+data/*.html
+data/*.js
+data/*.py
+data/*.json

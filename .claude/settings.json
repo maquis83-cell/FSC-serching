@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\admin\\\\Desktop\\\\Vibe_Coding\\\\FSC��ȸ\\\\services\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\admin\\\\Desktop\\\\Vibe_Coding\\\\FSC��ȸ\\\\utils\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\admin\\\\Desktop\\\\Vibe_Coding\\\\FSC��ȸ\\\\.streamlit\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\admin\\\\Desktop\\\\Vibe_Coding\\\\FSC��ȸ\\\\data\\\\cache\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\admin\\\\Desktop\\\\Vibe_Coding\\\\FSC��ȸ\\\\data\\\\history\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\admin\\\\Desktop\\\\Vibe_Coding\\\\FSC��ȸ\\\\data\\\\logs\")",
+      "Bash(python -m streamlit run app.py --server.port 8501)",
+      "Bash(Start-Sleep -Seconds 4)",
+      "Bash(Get-Content \"C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-admin-Desktop-Vibe-Coding-FSC--\\\\327ec73f-f258-4fa0-a89f-9f5f453a11d0\\\\tasks\\\\bwdvumu5f.output\" -Tail 20)",
+      "Bash(python -m streamlit run app.py --server.port 8502)"
+    ]
+  }
+}
