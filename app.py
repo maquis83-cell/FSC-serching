@@ -13,7 +13,6 @@ from services.history import (
     delete_history_entry,
     load_history,
 )
-from services.ocr import extract_fsc_from_image, is_ocr_available
 from services.scraper import FSCNetworkError, FSCServiceUnavailableError, fetch_fsc_data
 from services.validator import validate_fsc_code
 from utils.logger import log_error, log_lookup
@@ -101,7 +100,6 @@ _defaults = {
     "is_cached": False,
     "response_time_ms": 0,
     "lookup_trigger": None,
-    "ocr_result": "",
 }
 for k, v in _defaults.items():
     if k not in st.session_state:
@@ -320,73 +318,25 @@ st.markdown(
 
 
 # ─── 입력 영역 ────────────────────────────────────────────────────────────────
-tab_text, tab_image = st.tabs(["📝 번호 직접 입력", "📷 이미지 업로드 (OCR)"])
-
-with tab_text:
-    with st.form("lookup_form", clear_on_submit=False):
-        col_input, col_btn = st.columns([5, 1])
-        with col_input:
-            fsc_input = st.text_input(
-                "FSC 번호",
-                placeholder="예: FSC-C123456 / C123456 / 123456",
-                label_visibility="collapsed",
-            )
-        with col_btn:
-            submitted = st.form_submit_button(
-                "조회", type="primary", use_container_width=True
-            )
-
-    if submitted:
-        if fsc_input.strip():
-            with st.spinner("조회 중..."):
-                do_lookup(fsc_input.strip())
-        else:
-            st.warning("FSC 번호를 입력해주세요.")
-
-with tab_image:
-    ocr_ok = is_ocr_available()
-    if not ocr_ok:
-        st.info(
-            "OCR 기능을 사용하려면 `pytesseract`와 `Pillow`를 설치하고 "
-            "[Tesseract OCR](https://github.com/tesseract-ocr/tesseract)을 시스템에 설치해야 합니다.",
-            icon="ℹ️",
+with st.form("lookup_form", clear_on_submit=False):
+    col_input, col_btn = st.columns([5, 1])
+    with col_input:
+        fsc_input = st.text_input(
+            "FSC 번호",
+            placeholder="예: FSC-C123456 / C123456 / 123456",
+            label_visibility="collapsed",
+        )
+    with col_btn:
+        submitted = st.form_submit_button(
+            "조회", type="primary", use_container_width=True
         )
 
-    uploaded = st.file_uploader(
-        "FSC 마크가 보이는 이미지 업로드",
-        type=["jpg", "jpeg", "png", "webp"],
-        help="JPG, PNG, WEBP 형식 지원",
-    )
-
-    if uploaded:
-        col_img, col_ocr = st.columns([1, 1])
-        with col_img:
-            st.image(uploaded, caption="업로드된 이미지", use_container_width=True)
-
-        with col_ocr:
-            if ocr_ok:
-                if st.button("🔍 FSC 번호 자동 인식", type="primary"):
-                    image_bytes = uploaded.getvalue()
-                    with st.spinner("이미지 분석 중..."):
-                        extracted = extract_fsc_from_image(image_bytes)
-                    if extracted:
-                        st.session_state.ocr_result = extracted
-                        st.success(f"인식됨: **{extracted}**")
-                    else:
-                        st.session_state.ocr_result = ""
-                        st.warning("번호를 인식하지 못했습니다. 직접 입력해주세요.")
-
-            ocr_code = st.text_input(
-                "인식된 번호 (확인/수정 후 조회)",
-                value=st.session_state.ocr_result,
-                placeholder="FSC-C123456",
-            )
-            if st.button("이 번호로 조회", type="primary", use_container_width=True):
-                if ocr_code.strip():
-                    with st.spinner("조회 중..."):
-                        do_lookup(ocr_code.strip())
-                else:
-                    st.warning("번호를 입력해주세요.")
+if submitted:
+    if fsc_input.strip():
+        with st.spinner("조회 중..."):
+            do_lookup(fsc_input.strip())
+    else:
+        st.warning("FSC 번호를 입력해주세요.")
 
 
 # ─── 오류 메시지 ──────────────────────────────────────────────────────────────
